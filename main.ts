@@ -1,11 +1,20 @@
-// What Your Phone Battery Really Thinks of You Wins — make.fun entry (u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1).
-// Writes the entry text (138 characters, cap 200) to /output/entry.txt.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// What your phone battery thinks of you, in one line.
+// Writes the line to entry.txt in the output directory
+// (MAKEFUN_OUTPUT_DIR locally, /output when graded).
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const ENTRY = "3% left. You filmed a sunset, doomscrolled two wars, and ignored every charger like they were exes. We die as we lived: at 40% brightness.";
+const parts = [
+  '3% left. You filmed a sunset, doomscrolled two wars,',
+  'and ignored every charger like they were exes.',
+  'We die as we lived: at 40% brightness.',
+];
+const entry = parts.join(' ');
 
-if ([...ENTRY].length > 200) throw new Error("entry over 200 characters");
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "entry.txt"), ENTRY, "utf8");
+if ([...entry].length > 200) {
+  throw new Error('entry exceeds the 200 character cap');
+}
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, 'entry.txt'), entry, 'utf8');
