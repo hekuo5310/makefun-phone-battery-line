@@ -9,7 +9,7 @@ const parts = [
   'and ignored every charger like they were exes.',
   'We die as we lived: at 40% brightness.',
 ];
-const entry = parts.join(' ');
+const entry = parts.join(' ').trim();
 
 if ([...entry].length > 200) {
   throw new Error('entry exceeds the 200 character cap');
